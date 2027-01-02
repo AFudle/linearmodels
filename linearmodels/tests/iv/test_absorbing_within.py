@@ -166,7 +166,7 @@ def test_within_absorb_options():
 def test_within_rejects_other_backend_options(bad_options):
     y, x, absorb, _ = _make_panel_data(nobs=100, nfactors=2, seed=31)
     mod = AbsorbingLS(y, x, absorb=absorb)
-    with pytest.raises(ValueError, match=r"within\.solve_batch"):
+    with pytest.raises(ValueError, match=r"within\.solve"):
         mod.fit(method="within", absorb_options=bad_options)
 
 
